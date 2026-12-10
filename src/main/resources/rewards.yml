@@ -1,0 +1,94 @@
+# Nagrody kalendarza adwentowego.
+# Najwygodniej edytować w grze: /dropadmin  (po zapisie z GUI komentarze w tym pliku znikają).
+#
+# rarity:  weight = waga rzadkości (szansa = waga / suma wag), glass = kolor szybki w GUI,
+#          broadcast = ogłaszaj anonimowo wszystkim, firework = fajerwerki przy wylosowaniu
+# entry:   weight = waga w obrębie rzadkości, material + amount albo command + icon + display
+#          command wykonywana z konsoli, %player% = nick gracza
+rarities:
+  COMMON:
+    name: "Zwykły"
+    color: "#b0b0b0"
+    weight: 50
+    glass: WHITE_STAINED_GLASS_PANE
+    broadcast: false
+    firework: false
+    entries:
+      bread: {material: BREAD, amount: 8, weight: 3}
+      cookie: {material: COOKIE, amount: 16, weight: 3}
+      beef: {material: COOKED_BEEF, amount: 6, weight: 3}
+      coal: {material: COAL, amount: 12, weight: 2}
+      iron: {material: IRON_INGOT, amount: 4, weight: 2}
+      snowball: {material: SNOWBALL, amount: 16, weight: 1}
+      pie: {material: PUMPKIN_PIE, amount: 4, weight: 2}
+      torch: {material: TORCH, amount: 32, weight: 1}
+      cake: {material: CAKE, amount: 1, weight: 1}
+  UNCOMMON:
+    name: "Niezwykły"
+    color: "#55ff55"
+    weight: 28
+    glass: LIME_STAINED_GLASS_PANE
+    broadcast: false
+    firework: false
+    entries:
+      gold: {material: GOLD_INGOT, amount: 4, weight: 3}
+      xp: {material: EXPERIENCE_BOTTLE, amount: 8, weight: 3}
+      lapis: {material: LAPIS_LAZULI, amount: 16, weight: 2}
+      redstone: {material: REDSTONE, amount: 16, weight: 2}
+      carrot: {material: GOLDEN_CARROT, amount: 8, weight: 2}
+      pearl: {material: ENDER_PEARL, amount: 2, weight: 2}
+      emerald: {material: EMERALD, amount: 2, weight: 2}
+  RARE:
+    name: "Rzadki"
+    color: "#55aaff"
+    weight: 14
+    glass: LIGHT_BLUE_STAINED_GLASS_PANE
+    broadcast: false
+    firework: false
+    entries:
+      diamond: {material: DIAMOND, amount: 2, weight: 3}
+      apple: {material: GOLDEN_APPLE, amount: 2, weight: 3}
+      emerald: {material: EMERALD, amount: 8, weight: 2}
+      pearl: {material: ENDER_PEARL, amount: 8, weight: 2}
+      xp: {material: EXPERIENCE_BOTTLE, amount: 24, weight: 2}
+      blaze: {material: BLAZE_ROD, amount: 6, weight: 1}
+  EPIC:
+    name: "Epicki"
+    color: "#c855ff"
+    weight: 6
+    glass: PURPLE_STAINED_GLASS_PANE
+    broadcast: false
+    firework: true
+    entries:
+      diamonds: {material: DIAMOND, amount: 8, weight: 3}
+      apples: {material: GOLDEN_APPLE, amount: 8, weight: 2}
+      totem: {material: TOTEM_OF_UNDYING, amount: 1, weight: 2}
+      sword: {material: DIAMOND_SWORD, amount: 1, weight: 1}
+      pickaxe: {material: DIAMOND_PICKAXE, amount: 1, weight: 1}
+      scrap: {material: NETHERITE_SCRAP, amount: 2, weight: 1}
+  LEGENDARY:
+    name: "Legendarny"
+    color: "#ffaa00"
+    weight: 1.8
+    glass: ORANGE_STAINED_GLASS_PANE
+    broadcast: true
+    firework: true
+    entries:
+      netherite: {material: NETHERITE_INGOT, amount: 2, weight: 3}
+      elytra: {material: ELYTRA, amount: 1, weight: 2}
+      godapple: {material: ENCHANTED_GOLDEN_APPLE, amount: 2, weight: 3}
+      beacon: {material: BEACON, amount: 1, weight: 2}
+      diamondblock: {material: DIAMOND_BLOCK, amount: 4, weight: 2}
+      totems: {material: TOTEM_OF_UNDYING, amount: 3, weight: 1}
+  MYTHIC:
+    name: "Mityczny"
+    color: "#ff3b6b"
+    weight: 0.2
+    glass: PINK_STAINED_GLASS_PANE
+    broadcast: true
+    firework: true
+    entries:
+      netheriteblock: {material: NETHERITE_BLOCK, amount: 1, weight: 2}
+      star: {material: NETHER_STAR, amount: 3, weight: 3}
+      egg: {material: DRAGON_EGG, amount: 1, weight: 1}
+      godapples: {material: ENCHANTED_GOLDEN_APPLE, amount: 8, weight: 3}

@@ -1,0 +1,32 @@
+name: Kalendarz
+main: pl.kalendarz.adwent.KalendarzPlugin
+version: '${project.version}'
+api-version: '26.1'
+author: Tony
+description: Kalendarz adwentowy z codziennymi nagrodami, losowaniem w GUI i rzadkościami.
+
+commands:
+  kalendarz:
+    description: Otwiera kalendarz adwentowy
+    aliases: [adwent, advent, kalendarzadwentowy]
+    usage: /<command> [odbierz|info|pomoc]
+    permission: kalendarz.use
+  drop:
+    description: Podgląd nagród z kalendarza i szans na ich wylosowanie
+    usage: /<command>
+    permission: kalendarz.drop
+  dropadmin:
+    description: Panel administratora - edycja dropu z kalendarza
+    usage: /<command> [reload|reset <gracz>|skip <gracz>]
+    permission: kalendarz.admin
+
+permissions:
+  kalendarz.use:
+    description: Korzystanie z kalendarza adwentowego
+    default: true
+  kalendarz.drop:
+    description: Podgląd dropu z kalendarza
+    default: true
+  kalendarz.admin:
+    description: Administracja kalendarzem (/dropadmin)
+    default: op

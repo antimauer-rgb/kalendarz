@@ -1,0 +1,81 @@
+# ❄ Kalendarz Adwentowy - konfiguracja
+# Wiadomości korzystają z MiniMessage: https://docs.advntr.dev/minimessage/format.html
+# Nagrody i szanse edytujesz w grze: /dropadmin  (albo w pliku rewards.yml)
+
+prefix: "<gradient:#ff5555:#ffd24d><bold>❄ Kalendarz</bold></gradient> <dark_gray>»</dark_gray> "
+
+calendar:
+  # Liczba drzwiczek w kalendarzu (1-28)
+  days: 24
+  # Co ile godzin można odebrać prezent (liczone od chwili ODEBRANIA poprzedniego).
+  # Prezent nie przepada, ale nigdy się nie kumuluje - zawsze czeka max 1.
+  cooldown-hours: 24
+  # Po ostatnim dniu zacznij kalendarz od nowa
+  loop: true
+  # Ostatni dzień gwarantuje co najmniej tę rzadkość (id z rewards.yml, puste = wyłączone)
+  final-day-min-rarity: "EPIC"
+
+reminder:
+  enabled: true
+  # Co ile minut przypominać na czacie o nieodebranym prezencie
+  interval-minutes: 20
+  # Przypomnienie zaraz po wejściu na serwer
+  on-join: true
+
+announce:
+  # Ogłoszenia dla wszystkich o rzadkich dropach (rzadkość z "broadcast: true")
+  enabled: true
+  sound: true
+  # false = "Ktoś otrzymał..." bez zdradzania przedmiotu; true = dopisz nazwę przedmiotu
+  show-item: false
+
+gui:
+  calendar-title: "<gradient:#ff5555:#55ff55><bold>❄ Kalendarz Adwentowy</bold></gradient>"
+  open-title: "<gradient:#ffd24d:#ff5555><bold>✦ Losowanie prezentu</bold></gradient>"
+  drop-title: "<gradient:#55ffff:#ffffff><bold>✦ Nagrody z kalendarza</bold></gradient>"
+  admin-title: "<gradient:#ff5555:#ffaa00><bold>✦ Panel dropu (admin)</bold></gradient>"
+  settings-title: "<gradient:#ffaa00:#ffff55><bold>✦ Ustawienia kalendarza</bold></gradient>"
+
+messages:
+  no-permission: "{prefix}<red>Nie masz uprawnień do tej komendy."
+  player-only: "{prefix}<red>Ta komenda jest tylko dla graczy."
+  unknown-player: "{prefix}<red>Nie znaleziono gracza online o takim nicku."
+  cooldown: "{prefix}<gray>Następny prezent odbierzesz za <yellow>{time}<gray>."
+  completed: "{prefix}<green>Ukończyłeś cały kalendarz adwentowy! <gray>Wesołych Świąt <yellow>✦"
+  no-rewards: "{prefix}<red>Brak skonfigurowanych nagród - powiadom administratora."
+  door-locked: "{prefix}<red>Te drzwiczki są jeszcze zamknięte."
+  door-opened: "{prefix}<gray>Ten prezent został już otwarty."
+  door-wait: "{prefix}<gray>Ten prezent otworzysz za <yellow>{time}<gray>."
+  inventory-full: "{prefix}<yellow>Ekwipunek pełny - nagroda wylądowała pod Twoimi nogami!"
+  drop-self: "{prefix}<gray>Dzień <white>{day}<gray>: wylosowano {rarity} <dark_gray>» <white>"
+  drop-broadcasted: "{prefix}<gold>✦ Bardzo rzadka nagroda! <gray>Serwer dostał ogłoszenie <dark_gray>(anonimowo)<gray>."
+  broadcast:
+    - ""
+    - "<gradient:#ff5555:#ffd24d><strikethrough>                                                  </strikethrough></gradient>"
+    - "  <gradient:#ff5555:#ffd24d><bold>❄ KALENDARZ ADWENTOWY</bold></gradient>"
+    - "  <yellow>✦ <gray>Ktoś właśnie otrzymał {rarity} <gray>z kalendarza adwentowego!"
+    - "  <gray>Twój prezent też czeka: <click:run_command:'/kalendarz'><hover:show_text:'<green>Kliknij, aby otworzyć kalendarz'><green><bold>[/kalendarz]</bold></hover></click>"
+    - "<gradient:#ff5555:#ffd24d><strikethrough>                                                  </strikethrough></gradient>"
+    - ""
+  broadcast-item: "  <gray>Z paczki wypadło: <white>"
+  reminder: "{prefix}<yellow>✦ <gold><bold>Czeka na Ciebie prezent!</bold> <click:run_command:'/kalendarz'><hover:show_text:'<green>Kliknij, aby otworzyć kalendarz'><green><bold>[ODBIERZ]</bold></hover></click>"
+  join-available: "{prefix}<yellow>✦ <gold><bold>Masz nieodebrany prezent z kalendarza!</bold> <click:run_command:'/kalendarz'><hover:show_text:'<green>Kliknij, aby otworzyć kalendarz'><green><bold>[ODBIERZ]</bold></hover></click>"
+  reloaded: "{prefix}<green>Przeładowano konfigurację i nagrody."
+  reset-done: "{prefix}<green>Zresetowano kalendarz gracza <white>{player}<green>."
+  skip-done: "{prefix}<green>Gracz <white>{player}<green> może od razu odebrać prezent."
+  status:
+    - "{prefix}<gradient:#ff5555:#ffd24d><bold>Twój kalendarz</bold></gradient>"
+    - "  <gray>Postęp: <white>{progress}<dark_gray>/<white>{days} <gray>drzwiczek"
+    - "  <gray>Prezent: {state}"
+  help:
+    - "{prefix}<gradient:#ff5555:#ffd24d><bold>Pomoc</bold></gradient>"
+    - "  <yellow>/kalendarz <gray>- otwiera kalendarz"
+    - "  <yellow>/kalendarz odbierz <gray>- od razu losuje prezent"
+    - "  <yellow>/kalendarz info <gray>- status prezentu"
+    - "  <yellow>/drop <gray>- co można wylosować i z jaką szansą"
+  admin-help:
+    - "{prefix}<gradient:#ff5555:#ffaa00><bold>Administracja</bold></gradient>"
+    - "  <yellow>/dropadmin <gray>- panel dropu w GUI"
+    - "  <yellow>/dropadmin reload <gray>- przeładuj config i nagrody"
+    - "  <yellow>/dropadmin reset <gracz> <gray>- pełny reset kalendarza gracza"
+    - "  <yellow>/dropadmin skip <gracz> <gray>- zeruje oczekiwanie (prezent od razu)"
